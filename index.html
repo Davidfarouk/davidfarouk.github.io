@@ -30,84 +30,59 @@
     --accent:#8c4126;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
+    margin:0;background:var(--paper);color:var(--ink);
     font:17px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
     -webkit-font-smoothing:antialiased;
   }
-  .sans{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
   a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(140,65,38,.28)}
   a:hover{border-bottom-color:var(--accent)}
   a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-  .page{
-    max-width:1000px;
-    margin:0 auto;
-    padding:72px 36px 104px;
-    display:grid;
-    grid-template-columns:264px minmax(0,1fr);
-    gap:76px;
-    align-items:start;
-  }
+  .page{max-width:1000px;margin:0 auto;padding:72px 36px 104px;display:grid;grid-template-columns:264px minmax(0,1fr);gap:76px;align-items:start}
 
-  /* left rail */
-  .rail{position:sticky;top:64px}
-  .portrait{
-    width:152px;height:152px;display:block;object-fit:cover;
-    filter:saturate(.94) contrast(1.02);
-  }
-  h1{
-    font-size:2.5rem;line-height:1.02;letter-spacing:-.018em;
-    margin:24px 0 8px;font-weight:600;
-  }
+  .rail{position:sticky;top:56px}
+  .portrait{width:152px;height:152px;display:block;object-fit:cover;filter:saturate(.94) contrast(1.02)}
+  h1{font-size:2.5rem;line-height:1.02;letter-spacing:-.018em;margin:24px 0 8px;font-weight:600}
   .role{color:var(--muted);margin:0 0 26px;font-size:1rem}
-  .now{
-    margin:0 0 24px;padding:13px 0;
-    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
-    font-size:.93rem;line-height:1.45;
-  }
+  .now{margin:0 0 22px;padding:13px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:.93rem;line-height:1.45}
   .now span{color:var(--muted)}
-  .links{
-    list-style:none;margin:0;padding:0;
-    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-size:.85rem;letter-spacing:.005em;
-  }
+  .links{list-style:none;margin:0;padding:0;font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.85rem}
   .links li{margin:0 0 7px}
   .links a{border-bottom-color:rgba(140,65,38,.22)}
+  .toc{list-style:none;margin:24px 0 0;padding:0;font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.78rem;letter-spacing:.02em;color:var(--muted)}
+  .toc li{margin:0 0 4px}
+  .toc a{color:var(--muted);border:0}
+  .toc a:hover{color:var(--accent)}
 
-  /* right column */
   main{min-width:0}
   .intro p{font-size:1.1rem;line-height:1.6;margin:0 0 1rem}
   .intro p:last-child{margin-bottom:0}
 
-  h2{
-    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-size:.71rem;font-weight:600;letter-spacing:.19em;text-transform:uppercase;
-    color:var(--accent);margin:46px 0 20px;
-  }
-  .job{
-    display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;
-    padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--rule);
-  }
+  h2{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.71rem;font-weight:600;letter-spacing:.19em;text-transform:uppercase;color:var(--accent);margin:52px 0 22px;scroll-margin-top:32px}
+
+  .job{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--rule)}
   .job:last-of-type{border-bottom:0;padding-bottom:0;margin-bottom:0}
-  .job h3{font-size:1.02rem;margin:0;font-weight:600;letter-spacing:-.005em}
+  .job h3{font-size:1.06rem;margin:0;font-weight:600;letter-spacing:-.005em}
   .job h3 .org{font-weight:400;color:var(--muted)}
-  .job .when{
-    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-size:.76rem;color:var(--muted);white-space:nowrap;letter-spacing:.03em;
-    padding-top:.2rem;
-  }
-  .job > p:not(.when), .job ul{grid-column:1/-1}
-  .job p{margin:.45rem 0 0;color:#2c2823}
-  .job ul{margin:.5rem 0 0;padding-left:1rem}
-  .job li{margin:0 0 .28rem;color:#2c2823}
+  .job .when{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.76rem;color:var(--muted);white-space:nowrap;letter-spacing:.03em;padding-top:.22rem}
+  .job .where{grid-column:1/-1;margin:.2rem 0 0;font-size:.85rem;color:var(--muted)}
+  .job > p:not(.when):not(.where),.job ul{grid-column:1/-1}
+  .job > p:not(.when):not(.where){margin:.55rem 0 0;color:#2c2823}
+  .job ul{margin:.55rem 0 0;padding-left:1rem}
+  .job li{margin:0 0 .35rem;color:#2c2823}
+  .job li b{font-weight:600;color:var(--ink)}
+
+  .proj{padding:0 0 20px;margin:0 0 22px;border-bottom:1px solid var(--rule)}
+  .proj:last-of-type{border-bottom:0;padding-bottom:0;margin-bottom:0}
+  .proj h3{font-size:1.04rem;margin:0 0 .15rem;font-weight:600}
+  .proj .kind{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .proj p{margin:.35rem 0 0;color:#2c2823}
+  .proj .go{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.82rem;margin:.4rem 0 0}
 
   .stack{margin:0;font-size:.95rem;line-height:1.75;color:#2c2823}
   .stack strong{font-weight:600;color:var(--ink)}
-
   .list{list-style:none;margin:0;padding:0}
   .list li{margin:0 0 .55rem;font-size:.97rem}
   .list .where{display:block;color:var(--muted);font-size:.9rem;margin-top:.1rem}
@@ -115,15 +90,16 @@
   @media (max-width:820px){
     .page{grid-template-columns:1fr;gap:0;padding:36px 22px 64px}
     .rail{position:static;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
-    .portrait{width:74px;height:74px;grid-row:1/span 2}
+    .portrait{width:76px;height:76px;grid-row:1/span 2}
     h1{font-size:1.72rem;margin:0 0 3px;grid-column:2}
     .role{margin:0;font-size:.92rem;grid-column:2}
-    .now{margin:26px 0 0;grid-column:1/-1}
-    .links{margin:16px 0 0;grid-column:1/-1;display:flex;flex-wrap:wrap;column-gap:18px;row-gap:2px;font-size:.83rem}
+    .now{margin:24px 0 0;grid-column:1/-1}
+    .links{margin:14px 0 0;grid-column:1/-1;display:flex;flex-wrap:wrap;column-gap:18px;row-gap:2px;font-size:.83rem}
     .links li{margin:0}
-    .intro{margin-top:34px}
+    .toc{display:none}
+    .intro{margin-top:30px}
     .intro p{font-size:1.02rem}
-    h2{margin:38px 0 16px}
+    h2{margin:40px 0 16px}
     .job{grid-template-columns:1fr;row-gap:2px}
     .job .when{padding-top:0;order:-1}
     .job h3{font-size:1rem}
@@ -132,6 +108,7 @@
     body{background:#fff}
     .page{padding:0;grid-template-columns:200px 1fr;gap:36px}
     .rail{position:static}
+    .toc{display:none}
     a{color:#000;border:0}
   }
 </style>
@@ -150,60 +127,125 @@
       <li><a href="https://www.linkedin.com/in/davidmarei" rel="me">LinkedIn</a></li>
       <li><a href="https://github.com/Davidfarouk" rel="me">GitHub</a></li>
     </ul>
+    <ul class="toc">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#toolkit">Toolkit</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
   </aside>
 
   <main>
     <section class="intro">
       <p>I build and run production LLM systems: multi-agent orchestration, the evaluation that gates each release, retrieval over sensitive data, and the tracing and guardrails that keep them honest.</p>
-      <p>At WHI Institute I led the AI platform behind a mental-health support product for adolescents. Since December 2026 I've been at Starpilot, building pipelines that apply LLMs to large datasets for annotation and classification.</p>
+      <p>Six years across AI and software engineering. I led the AI platform behind a mental-health product at WHI Institute, spent two years on security research at UPC, and now build LLM data pipelines at Starpilot. Before all that, computer vision on edge hardware.</p>
     </section>
 
     <section>
-      <h2>Experience</h2>
+      <h2 id="experience">Experience</h2>
 
       <article class="job">
         <h3>Senior AI Engineer <span class="org">· Starpilot</span></h3>
         <p class="when">Dec 2026 to present</p>
-        <p>Pipelines that apply LLMs to large datasets for annotation and classification, with structured output downstream systems can use, and label quality kept measurable through sampling, evaluation and review.</p>
+        <p class="where">Full-time</p>
+        <ul>
+          <li><b>LLM data pipelines.</b> Design and run pipelines that apply LLMs to large datasets for annotation and classification, with structured output that downstream systems can consume.</li>
+          <li><b>Label quality.</b> Keep it measurable through sampling, evaluation and review, so classification stays consistent as data volume grows.</li>
+        </ul>
       </article>
 
       <article class="job">
         <h3>Lead AI Engineer <span class="org">· WHI Institute</span></h3>
         <p class="when">2024 to 2026</p>
+        <p class="where">Health-tech startup, Barcelona</p>
         <ul>
-          <li>Designed and shipped the multi-agent system (LangGraph, MCP) behind a mental-health support platform, through 5x client growth.</li>
-          <li>Built the release gate: an evaluation suite in CI on a 400-case golden set that caught 30+ regressions before production.</li>
-          <li>Built self-corrective RAG with clinical experts over sensitive health data, taking faithfulness from 0.58 to 0.87 (RAGAS); guardrails blocked 97% of a 300-prompt adversarial suite.</li>
-          <li>Routed requests across Claude, GPT, Gemini and self-hosted models on vLLM with automatic fallback, cutting cost per conversation by 45%; traced every agent and model call in Langfuse and OpenTelemetry.</li>
+          <li><b>Architecture.</b> Designed and shipped the multi-agent system (LangGraph, MCP) behind a mental-health support platform for adolescents, through 5x client growth. A supervisor routes each conversation to specialist agents with scoped tools, and checkpointed state lets a session resume after a failure.</li>
+          <li><b>Release gate.</b> Built an evaluation suite that runs in CI on every release, scoring answer quality, tool-call accuracy and safety on a 400-case golden set. Prompts are versioned so each change is evaluated and can be rolled back. It replaced manual regression testing and caught 30+ regressions before production.</li>
+          <li><b>Rollout and live quality.</b> Changes reach a small share of traffic first, and a sample of live conversations is scored automatically by an LLM judge, so quality drift shows up on a dashboard before users report it.</li>
+          <li><b>Grounding.</b> With clinical experts, built a self-corrective RAG pipeline over sensitive healthcare data that grades retrieved evidence and re-retrieves when support is weak, raising faithfulness from 0.58 to 0.87 (RAGAS, LLM-as-judge).</li>
+          <li><b>Observability.</b> Traced every agent step, tool call and model call in Langfuse and OpenTelemetry, so a bad answer can be followed back to the step that caused it; dashboards track quality, latency and cost per conversation.</li>
+          <li><b>Safety and privacy.</b> Guardrails against prompt injection and unsafe tool use (OWASP LLM Top 10) block 97% of a 300-prompt adversarial suite. PII is redacted before reaching models or logs, with human-in-the-loop escalation for risky conversations.</li>
+          <li><b>Reliability and cost.</b> Routed requests across Claude, GPT and Gemini APIs and self-hosted open-weight models on vLLM, with automatic fallback when a provider fails and prompt caching, cutting cost per conversation by 45%.</li>
+          <li><b>Platform.</b> Containerized services (Docker, Kubernetes) alongside managed model services on AWS Bedrock and GCP Vertex AI, for reproducible, horizontally scalable releases.</li>
+          <li><b>Technical lead.</b> Own architecture decisions and code reviews, and turn evaluation results into KPI dashboards for stakeholders.</li>
         </ul>
       </article>
 
       <article class="job">
         <h3>R&amp;D Engineer, Cybersecurity Research <span class="org">· UPC</span></h3>
         <p class="when">2022 to 2024</p>
-        <p>Fused biometric identity with post-quantum cryptography, published in IEEE Transactions on Dependable and Secure Computing (2025), with a 40% throughput gain in cryptographic pipelines through low-level C++ and Linux optimization.</p>
+        <p class="where">Polytechnic University of Catalonia, Barcelona</p>
+        <ul>
+          <li>Led research fusing biometric identity with post-quantum cryptography, producing a constant-weight encoding scheme published in IEEE Transactions on Dependable and Secure Computing (2025).</li>
+          <li>Achieved a 40% throughput gain in cryptographic pipelines through low-level C++ and hardware-aware Linux optimization.</li>
+        </ul>
       </article>
 
       <article class="job">
         <h3>Machine Learning Engineer <span class="org">· Zummitlabs</span></h3>
         <p class="when">2021 to 2022</p>
-        <p>Real-time computer-vision inference on constrained edge hardware, 15% better object detection, and a CI/CD pipeline that took model deployment from days to hours.</p>
+        <p class="where">AI vision startup</p>
+        <ul>
+          <li>Raised object-detection accuracy by 15% on constrained edge hardware with a real-time inference pipeline in PyTorch and OpenCV, model compression and on-device deployment.</li>
+          <li>Cut model time-to-deploy from days to hours with an automated CI/CD release pipeline.</li>
+          <li>Turned a research prototype into the shipped production system: YOLOv5-based people counting and social-distance monitoring in airport settings, with the supporting arXiv paper.</li>
+        </ul>
       </article>
 
       <article class="job">
         <h3>Backend Engineer, internship <span class="org">· Mimonote</span></h3>
         <p class="when">2018 to 2019</p>
-        <p>REST APIs and the database layer behind clinical-records services (C#, SQL).</p>
+        <p class="where">Healthcare SaaS, Egypt</p>
+        <p>Built and tuned REST APIs (C#, SQL) and the database layer behind clinical-records services.</p>
       </article>
     </section>
 
     <section>
-      <h2>Toolkit</h2>
+      <h2 id="projects">Projects</h2>
+
+      <article class="proj">
+        <h3>Berean</h3>
+        <p class="kind">Product · Windows and web</p>
+        <p>An inductive Bible study coach with AI features. Public installers for Windows, and installed copies update themselves from the release feed.</p>
+        <p class="go"><a href="https://github.com/Davidfarouk/berean-releases">github.com/Davidfarouk/berean-releases</a></p>
+      </article>
+
+      <article class="proj">
+        <h3>AI Agentic Debater</h3>
+        <p class="kind">Side project · Python</p>
+        <p>Two local LLM agents debate any argument in real time, running on Ollama with no API keys, in a dark-themed desktop interface.</p>
+        <p class="go"><a href="https://github.com/Davidfarouk/AI_Agentic_Debater">github.com/Davidfarouk/AI_Agentic_Debater</a></p>
+      </article>
+
+      <article class="proj">
+        <h3>Novartis Datathon 2025</h3>
+        <p class="kind">Competition · Python</p>
+        <p>Dataset work and machine-learning modelling for predicting pharma volume erosion after generic entry.</p>
+        <p class="go"><a href="https://github.com/Davidfarouk/Novartis">github.com/Davidfarouk/Novartis</a></p>
+      </article>
+
+      <article class="proj">
+        <h3>SplitTable</h3>
+        <p class="kind">In progress · Product</p>
+        <p>A bill-splitting app for Spanish restaurants, where groups split the bill and each person pays their share, built around card and Bizum payments. Currently in prototype.</p>
+      </article>
+
+      <article class="proj">
+        <h3>Daily Practice</h3>
+        <p class="kind">Ongoing · Python</p>
+        <p>Daily coding challenges and algorithm practice, kept in the open.</p>
+        <p class="go"><a href="https://github.com/Davidfarouk/daily-practice">github.com/Davidfarouk/daily-practice</a></p>
+      </article>
+    </section>
+
+    <section>
+      <h2 id="toolkit">Toolkit</h2>
       <p class="stack"><strong>Agents</strong> LangGraph, LangChain, MCP, tool calling, structured outputs, prompt versioning. <strong>Retrieval</strong> self-corrective RAG, hybrid search, FAISS, pgvector. <strong>Evaluation</strong> CI eval gates, golden sets, LLM-as-judge, RAGAS, Langfuse, OpenTelemetry. <strong>Platform</strong> Claude, GPT, Gemini, vLLM, AWS Bedrock, GCP Vertex AI, Docker, Kubernetes. <strong>Code</strong> Python, Go, C++, SQL, Bash, PyTorch, Hugging Face, Claude Code.</p>
     </section>
 
     <section>
-      <h2>Publications</h2>
+      <h2 id="publications">Publications</h2>
       <ul class="list">
         <li>Marei, D., et al. <cite>Converting Fixed-Length Binary Strings Into Constant Weight Words: Application on PQC.</cite> IEEE TDSC, 2025.</li>
         <li>Marei, D., et al. <cite>Absolute Distance Prediction Based on Deep Learning Object Detection.</cite> arXiv, 2021.</li>
@@ -211,9 +253,9 @@
     </section>
 
     <section>
-      <h2>Education</h2>
+      <h2 id="education">Education</h2>
       <ul class="list">
-        <li>M.Sc. Computer Security Engineering and Artificial Intelligence <span class="where">Rovira i Virgili University, 2022</span></li>
+        <li>M.Sc. Computer Security Engineering and Artificial Intelligence <span class="where">Rovira i Virgili University, Tarragona, 2022</span></li>
         <li>B.Sc. Computer Science <span class="where">University of Greenwich, 2020</span></li>
       </ul>
     </section>
@@ -231,31 +273,14 @@
   "image": "https://davidfarouk.github.io/portrait.jpg",
   "email": "mailto:davidfarouk95@gmail.com",
   "telephone": "+34643592802",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Barcelona",
-    "addressCountry": "ES"
-  },
-  "worksFor": {
-    "@type": "Organization",
-    "name": "Starpilot"
-  },
+  "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"},
+  "worksFor": {"@type": "Organization", "name": "Starpilot"},
   "alumniOf": [
-    { "@type": "CollegeOrUniversity", "name": "Rovira i Virgili University" },
-    { "@type": "CollegeOrUniversity", "name": "University of Greenwich" }
+    {"@type": "CollegeOrUniversity", "name": "Rovira i Virgili University"},
+    {"@type": "CollegeOrUniversity", "name": "University of Greenwich"}
   ],
-  "sameAs": [
-    "https://www.linkedin.com/in/davidmarei",
-    "https://github.com/Davidfarouk"
-  ],
-  "knowsAbout": [
-    "Large language models",
-    "Multi-agent systems",
-    "Retrieval-augmented generation",
-    "LLM evaluation",
-    "LLMOps",
-    "AI security"
-  ]
+  "sameAs": ["https://www.linkedin.com/in/davidmarei", "https://github.com/Davidfarouk"],
+  "knowsAbout": ["Large language models", "Multi-agent systems", "Retrieval-augmented generation", "LLM evaluation", "LLMOps", "AI security"]
 }
 </script>
 </body>
