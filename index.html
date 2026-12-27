@@ -460,6 +460,33 @@
     try{localStorage.setItem('theme',next)}catch(e){}
     sync();
   });
+  // address bar follows the section in view, without piling up history entries
+  var ids=['experience','projects','toolkit','publications','education','contact'];
+  var heads=[];
+  for(var k=0;k<ids.length;k++){var el=document.getElementById(ids[k]);if(el)heads.push({id:ids[k],el:el})}
+  var frame=false;
+  function syncUrl(){
+    frame=false;
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    var active='';
+    for(var i=0;i<heads.length;i++){
+      if(heads[i].el.getBoundingClientRect().top+y-96<=y)active=heads[i].id;
+    }
+    var want=location.pathname+(active?'#'+active:'');
+    if(location.pathname+location.search+location.hash!==want){
+      try{history.replaceState(null,'',want)}catch(e){}
+    }
+  }
+  function onScroll(){
+    if(frame)return;
+    frame=true;
+    if(window.requestAnimationFrame)window.requestAnimationFrame(syncUrl);else syncUrl();
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  window.addEventListener('load',syncUrl);
+  syncUrl();
+
   var els=document.querySelectorAll('.reveal');
   if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     for(var i=0;i<els.length;i++)els[i].classList.add('in');
