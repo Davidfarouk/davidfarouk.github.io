@@ -472,6 +472,7 @@
     for(var i=0;i<heads.length;i++){
       if(heads[i].el.getBoundingClientRect().top+y-96<=y)active=heads[i].id;
     }
+    if(heads.length&&y+window.innerHeight>=document.documentElement.scrollHeight-2)active=heads[heads.length-1].id;
     var want=location.pathname+(active?'#'+active:'');
     if(location.pathname+location.search+location.hash!==want){
       try{history.replaceState(null,'',want)}catch(e){}
