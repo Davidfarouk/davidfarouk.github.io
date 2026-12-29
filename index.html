@@ -269,11 +269,12 @@
         <h1>David Marei</h1>
         <p class="lede">I build and run <b>production LLM systems</b>: multi-agent orchestration, the evaluation that gates each release, retrieval over sensitive data, and the tracing that keeps it honest.</p>
         <ul class="facts mono">
-          <li>Six years in AI and software</li>
+          <li>5+ years in machine learning</li>
+          <li>2+ years shipping production LLM systems</li>
           <li>Senior AI Engineer, Starpilot</li>
         </ul>
         <div class="cta">
-          <a class="btn solid" href="David_Marei_Lead_AI_Engineer_CV.pdf" download="David_Marei_Lead_AI_Engineer_CV.pdf" type="application/pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px"><path d="M12 3.5v10.5m0 0 3.9-3.9M12 14l-3.9-3.9M4.6 16.9v2.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.9-1.9v-2.2"/></svg> Download CV</a>
+          <a class="btn solid" href="David_Marei_Senior_AI_Engineer_CV.pdf" download="David_Marei_Senior_AI_Engineer_CV.pdf" type="application/pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px"><path d="M12 3.5v10.5m0 0 3.9-3.9M12 14l-3.9-3.9M4.6 16.9v2.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.9-1.9v-2.2"/></svg> Download CV</a>
           <a class="btn ghost" href="mailto:davidfarouk95@gmail.com">Email me</a>
           <a class="btn ghost" href="https://www.linkedin.com/in/davidmarei" rel="me">LinkedIn</a>
           <a class="btn ghost" href="https://github.com/Davidfarouk" rel="me">GitHub</a>
@@ -289,32 +290,31 @@
     <div class="sec-head reveal"><span class="n mono">01</span><h2 id="experience">Experience</h2><span class="rule" aria-hidden="true"></span></div>
 
     <article class="job reveal">
-      <p class="when mono">Dec 2026 — now</p>
+      <p class="when mono">Dec 2026 — Present</p>
       <div>
         <h3>Senior AI Engineer <span>· Starpilot</span></h3>
-        <p class="where">Full-time</p>
+        <p class="where">LLM and VLM annotation pipelines over terabyte-scale data · Python, LLM APIs, structured outputs, evaluation</p>
         <ul>
-          <li><b>LLM data pipelines.</b> Design and run pipelines that apply LLMs to large datasets for annotation and classification, with structured output that downstream systems can consume.</li>
-          <li><b>Label quality.</b> Keep it measurable through sampling, evaluation and review, so classification stays consistent as data volume grows.</li>
+          <li><b>Data pipelines.</b> Apply LLMs and vision-language models to terabyte-scale datasets for automatic annotation and classification, with structured output that downstream systems can consume.</li>
+          <li><b>Infrastructure.</b> Manage and optimize the serving and pipeline infrastructure behind those runs, cutting the cost of processing by more than 50%.</li>
+          <li><b>Evaluation and label quality.</b> Build golden sets and automated evaluation of model outputs and labels, and keep label quality measurable through sampling and review as data volume grows.</li>
         </ul>
-        <ul class="tags mono"><li>LLM pipelines</li><li>Structured output</li><li>Evaluation</li></ul>
+        <ul class="tags mono"><li>LLM &amp; VLM pipelines</li><li>Terabyte-scale data</li><li>Structured output</li><li>Evaluation</li><li>Cost optimization</li></ul>
       </div>
     </article>
 
     <article class="job reveal">
-      <p class="when mono">2024 — 2026</p>
+      <p class="when mono">Oct 2024 — Dec 2026</p>
       <div>
         <h3>Lead AI Engineer <span>· WHI Institute</span></h3>
         <p class="where">Health-tech startup, Barcelona</p>
         <ul>
           <li><b>Architecture.</b> Designed and shipped the multi-agent system (LangGraph, MCP) behind a mental-health support platform for adolescents, through 5x client growth. A supervisor routes each conversation to specialist agents with scoped tools, and checkpointed state lets a session resume after a failure.</li>
-          <li><b>Release gate.</b> Built an evaluation suite that runs in CI on every release, scoring answer quality, tool-call accuracy and safety on a 400-case golden set. Prompts are versioned so each change is evaluated and can be rolled back. It replaced manual regression testing and caught 30+ regressions before production.</li>
-          <li><b>Rollout and live quality.</b> Changes reach a small share of traffic first, and a sample of live conversations is scored automatically by an LLM judge, so quality drift shows up on a dashboard before users report it.</li>
+          <li><b>Release gate and rollout.</b> Built an evaluation suite that runs in CI on every release, scoring answer quality, tool-call accuracy and safety on a 400-case golden set. Prompts are versioned so each change is evaluated and can be rolled back, changes reach a small share of traffic first (canary), and live conversations are sampled and scored by an LLM judge. Replaced manual regression testing and caught 30+ regressions before production.</li>
           <li><b>Grounding.</b> With clinical experts, built a self-corrective RAG pipeline over sensitive healthcare data that grades retrieved evidence and re-retrieves when support is weak, raising faithfulness from 0.58 to 0.87 (RAGAS, LLM-as-judge).</li>
           <li><b>Observability.</b> Traced every agent step, tool call and model call in Langfuse and OpenTelemetry, so a bad answer can be followed back to the step that caused it; dashboards track quality, latency and cost per conversation.</li>
           <li><b>Safety and privacy.</b> Guardrails against prompt injection and unsafe tool use (OWASP LLM Top 10) block 97% of a 300-prompt adversarial suite. PII is redacted before reaching models or logs, with human-in-the-loop escalation for risky conversations.</li>
-          <li><b>Reliability and cost.</b> Routed requests across Claude, GPT and Gemini APIs and self-hosted open-weight models on vLLM, with automatic fallback when a provider fails and prompt caching, cutting cost per conversation by 45%.</li>
-          <li><b>Platform.</b> Containerized services (Docker, Kubernetes) alongside managed model services on AWS Bedrock and GCP Vertex AI, for reproducible, horizontally scalable releases.</li>
+          <li><b>Platform, reliability and cost.</b> Containerized services (Docker, Kubernetes) alongside managed model services on AWS Bedrock and GCP Vertex AI; requests routed across Claude, GPT and Gemini APIs and self-hosted open-weight models on vLLM, with automatic fallback and prompt caching, cutting cost per conversation by 45%.</li>
           <li><b>Technical lead.</b> Own architecture decisions and code reviews, and turn evaluation results into KPI dashboards for stakeholders.</li>
         </ul>
         <ul class="tags mono"><li>LangGraph</li><li>MCP</li><li>RAG</li><li>Evals in CI</li><li>Langfuse</li><li>Guardrails</li></ul>
@@ -322,7 +322,7 @@
     </article>
 
     <article class="job reveal">
-      <p class="when mono">2022 — 2024</p>
+      <p class="when mono">Oct 2022 — Oct 2024</p>
       <div>
         <h3>R&amp;D Engineer, Cybersecurity Research <span>· UPC</span></h3>
         <p class="where">Polytechnic University of Catalonia, Barcelona</p>
@@ -335,7 +335,7 @@
     </article>
 
     <article class="job reveal">
-      <p class="when mono">2021 — 2022</p>
+      <p class="when mono">Jul 2021 — Oct 2022</p>
       <div>
         <h3>Machine Learning Engineer <span>· Zummitlabs</span></h3>
         <p class="where">AI vision startup</p>
@@ -349,7 +349,7 @@
     </article>
 
     <article class="job reveal">
-      <p class="when mono">2018 — 2019</p>
+      <p class="when mono">Jun 2018 — Aug 2019</p>
       <div>
         <h3>Backend Engineer, internship <span>· Mimonote</span></h3>
         <p class="where">Healthcare SaaS, Egypt</p>
@@ -397,10 +397,11 @@
   <section aria-labelledby="toolkit">
     <div class="sec-head reveal"><span class="n mono">03</span><h2 id="toolkit">Toolkit</h2><span class="rule" aria-hidden="true"></span></div>
     <dl class="kit reveal">
-      <div><dt class="mono">Agents</dt><dd><span>LangGraph</span><span>LangChain</span><span>MCP</span><span>Tool calling</span><span>Structured outputs</span><span>Prompt versioning</span></dd></div>
-      <div><dt class="mono">Retrieval</dt><dd><span>Self-corrective RAG</span><span>Hybrid search</span><span>FAISS</span><span>pgvector</span></dd></div>
-      <div><dt class="mono">Evaluation</dt><dd><span>CI eval gates</span><span>Golden sets</span><span>LLM-as-judge</span><span>RAGAS</span><span>Langfuse</span><span>OpenTelemetry</span></dd></div>
-      <div><dt class="mono">Platform</dt><dd><span>Claude</span><span>GPT</span><span>Gemini</span><span>vLLM</span><span>AWS Bedrock</span><span>GCP Vertex AI</span><span>Docker</span><span>Kubernetes</span></dd></div>
+      <div><dt class="mono">Agents</dt><dd><span>LangGraph</span><span>LangChain</span><span>LlamaIndex</span><span>MCP</span><span>Tool calling</span><span>Structured outputs</span><span>Prompt versioning</span><span>Context engineering</span></dd></div>
+      <div><dt class="mono">Retrieval</dt><dd><span>Self-corrective RAG</span><span>Agentic RAG</span><span>Hybrid search</span><span>FAISS</span><span>pgvector</span><span>Qdrant</span></dd></div>
+      <div><dt class="mono">Evaluation</dt><dd><span>CI eval gates</span><span>Golden sets</span><span>LLM-as-judge</span><span>RAGAS</span><span>Langfuse</span><span>LangSmith</span><span>OpenTelemetry</span></dd></div>
+      <div><dt class="mono">LLM data work</dt><dd><span>Annotation at scale</span><span>Classification</span><span>Golden sets</span><span>Sampling</span><span>Label quality</span></dd></div>
+      <div><dt class="mono">Platform</dt><dd><span>Claude</span><span>GPT</span><span>Gemini</span><span>vLLM</span><span>SGLang</span><span>Triton</span><span>AWS Bedrock</span><span>GCP Vertex AI</span><span>Docker</span><span>Kubernetes</span></dd></div>
       <div><dt class="mono">Code</dt><dd><span>Python</span><span>Go</span><span>C++</span><span>SQL</span><span>Bash</span><span>PyTorch</span><span>Hugging Face</span><span>Claude Code</span></dd></div>
     </dl>
   </section>
@@ -425,7 +426,7 @@
     <h2 id="contact-h">Working on something that needs an LLM system to hold up?</h2>
     <p>I am in Barcelona, reachable by email or phone, and open to conversations about AI engineering roles and collaborations.</p>
     <div class="cta">
-      <a class="btn solid" href="David_Marei_Lead_AI_Engineer_CV.pdf" download="David_Marei_Lead_AI_Engineer_CV.pdf" type="application/pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px"><path d="M12 3.5v10.5m0 0 3.9-3.9M12 14l-3.9-3.9M4.6 16.9v2.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.9-1.9v-2.2"/></svg> Download CV</a>
+      <a class="btn solid" href="David_Marei_Senior_AI_Engineer_CV.pdf" download="David_Marei_Senior_AI_Engineer_CV.pdf" type="application/pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px"><path d="M12 3.5v10.5m0 0 3.9-3.9M12 14l-3.9-3.9M4.6 16.9v2.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.9-1.9v-2.2"/></svg> Download CV</a>
       <a class="btn ghost" href="mailto:davidfarouk95@gmail.com">davidfarouk95@gmail.com</a>
       <a class="btn ghost" href="tel:+34643592802">+34 643 592 802</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/davidmarei" rel="me">LinkedIn</a>
@@ -529,3 +530,4 @@
 </script>
 </body>
 </html>
+
